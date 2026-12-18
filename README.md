@@ -12,7 +12,7 @@ and filtering workflow remain available. See [the design system](DESIGN.md).
 
 SafePlay Companion is a Windows desktop helper for mpv. It reads the current file and playback position through mpv JSON IPC, obtains parental guide data from DoesTheDogDie, then looks for timestamped intervals from CleanStream/VideoSkip and CringeMDb. It seeks past selected intervals after edition confirmation. It never examines video or audio. When mpv is managed by Syncplay, a seek may affect or be corrected by the Syncplay room; see [Syncplay compatibility](#syncplay-compatibility).
 
-**Windows download:** Check [GitHub Releases](https://github.com/samaneh-mirzaei/safeplay-companion/releases) for a published build. **There is currently no GitHub release or downloadable ZIP.** The local build script produces a single `dist\SafePlayCompanion.exe`, which runs without a Python installation. Do not look for `SafePlay-Companion-Windows.zip` unless a future release actually provides it.
+**Windows download:** Download `SafePlayCompanion.exe` from [GitHub Releases](https://github.com/samaneh-mirzaei/safeplay-companion/releases) when a build is available. The local build script produces the same single-file executable, which runs without a Python installation. No ZIP or `_internal` folder is required for the one-file build.
 
 ## First use: follow these steps in order
 
@@ -58,7 +58,7 @@ Choose **TV show** on Dashboard, enter the series title and year, then choose th
 - **DoesTheDogDie API key (session only):** Credential for guide searches. It is not saved in SQLite. After entering a key while a movie is already loaded, click **Find guide** on Dashboard.
 - **Connect to mpv automatically:** When checked, SafePlay repeatedly tries to connect to mpv. Turning it off stops connection attempts; check it and save again to reconnect. There is no separate Connect button.
 - **Automatic skipping:** Master on/off control. Requires a loaded guide, edition confirmation, selected categories, and eligible scene intervals. Click **Save settings** after changing it.
-- **Safety margin (seconds):** From `0` to `5`; SafePlay may trigger slightly before the scene start and resumes slightly after its end. Default is `0.5` second.
+- **Safety margin (seconds):** From `-5` to `5`. A positive value starts skipping earlier and resumes later than the scene timestamps; a negative value starts later and resumes earlier. For example, `-0.5` trims half a second from each end of the marked interval. Default is `0.5` second.
 - **Language:** The current app interface supports English only. The [Persian guide](README.fa) translates these instructions, not the buttons.
 - **SafePlay window mode:** Choosing `Normal window` or `Minimized` immediately changes SafePlay's window and saves the choice for future launches. No separate Save click is needed for this option. This controls SafePlay, not mpv, and does **not** make SafePlay start with Windows.
 - **Save settings:** Applies and stores the pipe, automatic connection, automatic skipping, safety margin, and window mode. The API key stays in memory only; the window mode also saves immediately when selected. Language currently has only English.
@@ -106,7 +106,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-Run `.\.venv\Scripts\python.exe -m pytest -q` for engine, storage, provider, GUI, and IPC tests. These tests use mocks or local fixtures; no API key, movie, or Syncplay server is required. On Windows, `build.ps1` checks Python 3.12+, installs `requirements.txt`, runs tests, and builds the one-file app. With the virtual environment active, run `./build.ps1`; otherwise run `.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean build/SafePlayOneFile.spec`. The standalone output is `dist\SafePlayCompanion.exe`. The optional folder spec `build/SafePlay.spec` produces `dist\SafePlayCompanion\` and requires its `_internal` folder. The projector icon master is `assets/safeplay.svg`; run `.\.venv\Scripts\python.exe build/make_icon.py` to regenerate its multi-resolution `assets/safeplay.ico` before building after icon edits. There is no version tag or published release in this checkout.
+Run `.\.venv\Scripts\python.exe -m pytest -q` for engine, storage, provider, GUI, and IPC tests. These tests use mocks or local fixtures; no API key, movie, or Syncplay server is required. On Windows, `build.ps1` checks Python 3.12+, installs `requirements.txt`, runs tests, and builds the one-file app. With the virtual environment active, run `./build.ps1`; otherwise run `.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean build/SafePlayOneFile.spec`. The standalone output is `dist\SafePlayCompanion.exe`. The optional folder spec `build/SafePlay.spec` produces `dist\SafePlayCompanion\` and requires its `_internal` folder. The projector icon master is `assets/safeplay.svg`; run `.\.venv\Scripts\python.exe build/make_icon.py` to regenerate its multi-resolution `assets/safeplay.ico` before building after icon edits.
 
 ## Limitations
 

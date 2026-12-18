@@ -447,7 +447,7 @@ class MainWindow(QMainWindow):
         self.api_key.setEchoMode(QLineEdit.Password)
         self.auto_connect = QCheckBox("Connect to mpv automatically"); self.auto_connect.setChecked(self.store.preference("auto_connect", True))
         self.auto_skip = QCheckBox("Enable automatic skipping"); self.auto_skip.setChecked(self.store.preference("auto_skip", False))
-        self.margin = QDoubleSpinBox(); self.margin.setRange(0, 5); self.margin.setSingleStep(.1)
+        self.margin = QDoubleSpinBox(); self.margin.setRange(-5, 5); self.margin.setSingleStep(.1)
         self.margin.setValue(self.store.preference("margin", .5)); self.margin.setSuffix(" seconds")
         self.language = QComboBox(); self.language.addItem("English", "en")
         self.startup = QComboBox(); self.startup.addItems(["Normal window", "Minimized"])

@@ -47,3 +47,10 @@ def test_failed_seek_retries():
     _, keys = e.tick(10, False, 1)
     e.seek_failed(keys)
     assert e.tick(10, False, 2)
+
+
+def test_negative_margin_trims_both_ends_of_skip():
+    e = ready([scene("a", 10, 20)])
+    e.margin = -1
+    assert e.tick(10.9, False, 1) is None
+    assert e.tick(11, False, 2) == (19, ["a"])

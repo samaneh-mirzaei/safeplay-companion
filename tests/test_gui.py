@@ -22,6 +22,26 @@ def application():
     return app
 
 
+def test_negative_safety_margin_is_saved_and_reloaded(tmp_path, monkeypatch):
+    application()
+    monkeypatch.setattr(MpvWorker, "start", lambda self: None)
+    path = tmp_path / "negative-margin.db"
+    window = MainWindow(path)
+    try:
+        window.margin.setValue(-0.5)
+        window._apply_settings()
+        assert window.margin.value() == -0.5
+        assert window.worker.engine.margin == -0.5
+        assert window.store.preference("margin") == -0.5
+    finally:
+        window.close()
+    reopened = MainWindow(path)
+    try:
+        assert reopened.margin.value() == -0.5
+    finally:
+        reopened.close()
+
+
 def test_scene_controls_and_episode_change(tmp_path, monkeypatch):
     app = application()
     monkeypatch.setattr(MpvWorker, "start", lambda self: None)
